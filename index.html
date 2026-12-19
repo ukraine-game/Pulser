@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="PULSE — персональний спортивний щоденник">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>PULSE — спортивний щоденник</title>
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <section id="auth-screen" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand"><span class="brand-mark">P</span><span>PULSE</span></div>
+      <p class="eyebrow">YOUR PERSONAL TRAINING JOURNAL</p>
+      <h1 id="auth-title">Твій прогрес<br>починається тут.</h1>
+      <p class="muted auth-subtitle">Зберігай тренування, відстежуй динаміку та повертайся до своїх результатів.</p>
+      <form id="auth-form">
+        <label id="name-field" class="field hidden">Ім’я<input id="auth-name" autocomplete="name" placeholder="Як тебе звати?"></label>
+        <label class="field">Електронна пошта<input id="auth-email" type="email" autocomplete="email" placeholder="name@email.com" required></label>
+        <label class="field">Пароль<input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="Мінімум 6 символів" required></label>
+        <button class="btn primary full" id="auth-submit">Увійти</button>
+      </form>
+      <button class="text-btn" id="auth-toggle">Ще не маєш акаунта? Зареєструватися</button>
+      <p class="tiny muted">Твої дані зберігаються у приватному хмарному профілі.</p>
+    </div>
+  </section>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand side-brand" href="#"><span class="brand-mark">P</span><span>PULSE</span></a>
+      <div class="side-label">МЕНЮ</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="home"><span>⌂</span> Огляд</button>
+        <button class="nav-item" data-page="workouts"><span>▤</span> Тренування</button>
+        <button class="nav-item" data-page="stats"><span>⌁</span> Статистика</button>
+        <button class="nav-item" data-page="calendar"><span>▦</span> Календар</button>
+        <button class="nav-item" data-page="profile"><span>◉</span> Профіль</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sync-pill"><i></i> Хмарна синхронізація</div>
+        <button id="signout" class="nav-item signout"><span>↪</span> Вийти</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow" id="today-label">ТВІЙ ПРОСТІР</div><h2 id="page-title">Огляд</h2></div>
+        <button class="avatar" id="avatar-button" aria-label="Відкрити профіль">P</button>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="welcome-row">
+          <div><p class="muted no-margin">Радий бачити тебе,</p><h1 id="welcome-name">Спортсмене 👋</h1><p class="muted">Кожне тренування — ще один запис у твоїй історії.</p></div>
+          <button class="btn primary" data-action="new-workout">＋ Нове тренування</button>
+        </div>
+        <div class="stats-grid">
+          <article class="metric-card"><div class="metric-icon mint">▤</div><span class="muted">Усього тренувань</span><strong id="total-workouts">0</strong><small>За весь час</small></article>
+          <article class="metric-card"><div class="metric-icon blue">⌁</div><span class="muted">Вправ виконано</span><strong id="total-exercises">0</strong><small>Записані у щоденнику</small></article>
+          <article class="metric-card"><div class="metric-icon peach">◷</div><span class="muted">Цього місяця</span><strong id="month-workouts">0</strong><small>Тренувань</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-head"><div><h3>Останні тренування</h3><p class="muted">Твоя нещодавня активність</p></div><button class="text-btn" data-page="workouts">Уся історія →</button></div>
+            <div id="recent-list" class="list-empty">Тут з’являться твої тренування.</div>
+          </article>
+          <article class="panel quick-panel"><div class="panel-head"><div><h3>Швидкий старт</h3><p class="muted">Запиши нове заняття</p></div></div><div class="quick-icon">＋</div><p>Не потрібно чекати ідеального моменту. Просто зафіксуй те, що зробив.</p><button class="btn secondary full" data-action="new-workout">Додати тренування</button></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-workouts">
+        <div class="section-intro"><div><h1>Тренування</h1><p class="muted">Усі твої заняття в одному місці.</p></div><button class="btn primary" data-action="new-workout">＋ Створити</button></div>
+        <div id="workout-list" class="workout-list"></div>
+      </section>
+
+      <section class="page" id="page-stats">
+        <div class="section-intro"><div><h1>Статистика</h1><p class="muted">Порівнюй власні результати за різні періоди.</p></div></div>
+        <div class="range-tabs" id="range-tabs">
+          <button class="range active" data-range="3">3 дні</button><button class="range" data-range="7">Тиждень</button><button class="range" data-range="30">Місяць</button><button class="range" data-range="90">3 місяці</button><button class="range" data-range="365">Рік</button><button class="range" data-range="all">Увесь час</button>
+        </div>
+        <div class="stats-grid">
+          <article class="metric-card"><span class="muted">Тренувань за період</span><strong id="period-workouts">0</strong><small id="period-label">Останні 3 дні</small></article>
+          <article class="metric-card"><span class="muted">Виконано вправ</span><strong id="period-exercises">0</strong><small>За обраний період</small></article>
+          <article class="metric-card"><span class="muted">Підходів</span><strong id="period-sets">0</strong><small>За обраний період</small></article>
+        </div>
+        <article class="panel chart-panel"><div class="panel-head"><div><h3>Активність</h3><p class="muted">Кількість тренувань за днями</p></div></div><div id="activity-chart" class="bar-chart"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Порівняння вправ</h3><p class="muted">Останні результати за кожною вправою</p></div></div><div id="exercise-progress" class="progress-list">Додай тренування, щоб побачити прогрес.</div></article>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="section-intro"><div><h1>Календар</h1><p class="muted">Переглядай дні, коли ти тренувався.</p></div></div>
+        <article class="panel calendar-panel"><div class="calendar-head"><button class="icon-btn" id="prev-month">‹</button><h3 id="calendar-month"></h3><button class="icon-btn" id="next-month">›</button></div><div class="calendar-grid" id="calendar-grid"></div><div class="calendar-legend"><i></i> День із тренуванням</div></article>
+        <div id="calendar-day-list" class="panel day-panel">Обери день у календарі.</div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="section-intro"><div><h1>Профіль</h1><p class="muted">Твої дані та налаштування.</p></div></div>
+        <article class="panel profile-panel">
+          <div class="profile-top"><div class="profile-avatar" id="profile-avatar">P</div><div><h3 id="profile-heading">Мій профіль</h3><p class="muted" id="profile-email"></p></div></div>
+          <form id="profile-form" class="profile-form">
+            <label class="field">Ім’я<input id="profile-name" placeholder="Твоє ім’я"></label>
+            <div class="form-two"><label class="field">Вік<input id="profile-age" type="number" min="1" max="120" placeholder="Необов’язково"></label><label class="field">Зріст (см)<input id="profile-height" type="number" min="1" max="250" placeholder="Необов’язково"></label></div>
+            <label class="field">Вага (кг)<input id="profile-weight" type="number" min="1" max="500" step="0.1" placeholder="Необов’язково"></label>
+            <button class="btn primary" type="submit">Зберегти профіль</button>
+          </form>
+          <div class="danger-zone"><div><strong>Експорт даних</strong><p class="muted">Завантажити резервну копію тренувань у JSON.</p></div><button class="btn secondary" id="export-data">Експортувати</button></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="workout-dialog" class="modal">
+    <form id="workout-form" method="dialog">
+      <div class="modal-head"><div><p class="eyebrow">НОВИЙ ЗАПИС</p><h2>Тренування</h2></div><button type="button" class="icon-btn" id="close-workout">×</button></div>
+      <label class="field">Назва тренування<input id="workout-title" placeholder="Наприклад, Загальне тренування" required maxlength="80"></label>
+      <label class="field">Дата та час<input id="workout-date" type="datetime-local" required></label>
+      <div class="exercise-head"><h3>Вправи</h3><button type="button" class="text-btn" id="add-exercise">＋ Додати вправу</button></div>
+      <div id="exercise-editor"></div>
+      <label class="field">Нотатка (необов’язково)<textarea id="workout-notes" rows="2" placeholder="Самопочуття, враження, що хочеш запам’ятати..."></textarea></label>
+      <div class="modal-actions"><button type="button" class="btn secondary" id="cancel-workout">Скасувати</button><button type="submit" class="btn primary" id="save-workout">Зберегти тренування</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
