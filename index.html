@@ -18,15 +18,13 @@
       <div class="brand"><span class="brand-mark">P</span><span>PULSE</span></div>
       <p class="eyebrow">YOUR PERSONAL TRAINING JOURNAL</p>
       <h1 id="auth-title">Твій прогрес<br>починається тут.</h1>
-      <p class="muted auth-subtitle">Зберігай тренування, відстежуй динаміку та повертайся до своїх результатів.</p>
+      <p class="muted auth-subtitle">Створи локальний профіль. Дані залишатимуться у цьому браузері на цьому пристрої.</p>
       <form id="auth-form">
-        <label id="name-field" class="field hidden">Ім’я<input id="auth-name" autocomplete="name" placeholder="Як тебе звати?"></label>
-        <label class="field">Електронна пошта<input id="auth-email" type="email" autocomplete="email" placeholder="name@email.com" required></label>
-        <label class="field">Пароль<input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="Мінімум 6 символів" required></label>
-        <button class="btn primary full" id="auth-submit">Увійти</button>
+        <label class="field">Ім’я<input id="auth-name" autocomplete="name" placeholder="Як тебе звати?" required maxlength="60"></label>
+        <label class="field">Електронна пошта (необов’язково)<input id="auth-email" type="email" autocomplete="email" placeholder="name@email.com"></label>
+        <button class="btn primary full" id="auth-submit">Створити профіль</button>
       </form>
-      <button class="text-btn" id="auth-toggle">Ще не маєш акаунта? Зареєструватися</button>
-      <p class="tiny muted">Твої дані зберігаються у приватному хмарному профілі.</p>
+      <p class="tiny muted">Без пароля, сервера та хмарної синхронізації. Для перенесення даних на інший пристрій використовуй резервну копію.</p>
     </div>
   </section>
 
@@ -42,7 +40,7 @@
         <button class="nav-item" data-page="profile"><span>◉</span> Профіль</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="sync-pill"><i></i> Хмарна синхронізація</div>
+        <div class="sync-pill"><i></i> Локальне збереження</div>
         <button id="signout" class="nav-item signout"><span>↪</span> Вийти</button>
       </div>
     </aside>
@@ -107,7 +105,8 @@
             <label class="field">Вага (кг)<input id="profile-weight" type="number" min="1" max="500" step="0.1" placeholder="Необов’язково"></label>
             <button class="btn primary" type="submit">Зберегти профіль</button>
           </form>
-          <div class="danger-zone"><div><strong>Експорт даних</strong><p class="muted">Завантажити резервну копію тренувань у JSON.</p></div><button class="btn secondary" id="export-data">Експортувати</button></div>
+          <div class="danger-zone"><div><strong>Експорт даних</strong><p class="muted">Завантажити резервну копію тренувань у JSON.</p></div><div class="profile-tools"><button class="btn secondary" id="export-data">Експортувати</button><label class="btn secondary import-label">Імпортувати<input id="import-data" type="file" accept="application/json,.json" hidden></label></div></div>
+          <p class="tiny muted storage-note">Дані зберігаються у сховищі браузера (IndexedDB із резервним режимом localStorage). Очищення даних браузера може видалити їх — регулярно роби експорт.</p>
         </article>
       </section>
     </main>
